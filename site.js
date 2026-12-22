@@ -167,10 +167,19 @@
     var a = all.filter(function (x) { return x.id === q.get("app") && x.file && x.long; })[0] || window.APPS[0];
     document.title = a.name + " – " + t.site;
     var sh = ""; for (var i = 1; i <= 5; i++) sh += shot(a, i);
+    var themes = "";
+    if (a.id === "dicetray") {
+      var de = lang === "de";
+      themes = "<h3>" + (de ? "Eigene Designs erstellen" : "Create your own themes") + "</h3><p>" +
+        (de ? "Gib einer KI die englische Anleitung und beschreibe dein Wunschdesign. Importiere die erstellte JSON-Datei in DiceTray über das Palettensymbol."
+            : "Give the guide to an AI assistant and describe your theme. Tap the palette in DiceTray to import the JSON file it creates.") +
+        '</p><div class="row"><a class="btn" href="downloads/THEME_GUIDE_FOR_AI.md" download>' + icon("dl") +
+        (de ? "Anleitung herunterladen (Englisch, Markdown)" : "Download theme guide (Markdown)") + "</a></div>";
+    }
     root.innerHTML = header(["cat.html?c=" + a.cat, catOf(a.cat).name[lang]]) +
       '<main class="detail"><h1 class="pt"><span class="emo" aria-hidden="true">' + a.emoji + "</span>" + esc(a.name) + '</h1><p class="ver">' + t.version + " " + a.version + "</p>" +
       '<div class="row"><a class="btn main" href="' + dl(a) + '" download>' + icon("dl") + t.dl + '</a><a class="btn" href="' + href("install.html") + '">' + t.guideTitle + "</a></div>" +
-      "<p>" + esc(a.long[lang]) + '</p><h3>' + t.shots + '</h3><div class="gallery">' + sh + "</div></main>" + foot;
+      "<p>" + esc(a.long[lang]) + '</p>' + themes + '<h3>' + t.shots + '</h3><div class="gallery">' + sh + "</div></main>" + foot;
   } else if (page === "install") {
     document.title = t.guideH + " – " + t.site;
     root.innerHTML = header(["index.html", t.home]) +

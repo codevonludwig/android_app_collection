@@ -61,6 +61,10 @@ window.APPS = [
 // Tools. A tool either has its own page (page:, e.g. BenchPad) or, like a game, a file + long text + shots/<id>/1-5.png
 // and then uses the shared detail page app.html?app=<id>. Files live in downloads/.
 window.TOOLS = [
+  { id:"dicetray", cat:"tools", name:"DiceTray", version:"3.1", file:"DiceTray-3.1.apk", emoji:"🎲", color:"#b84c2a",
+    short:{ en:"Roll 3D dice for board games and tabletop RPGs.", de:"3D-Würfel für Brettspiele und Pen & Paper." },
+    long:{ en:"Tap, swipe or shake to roll up to ten dice, from D2 to D20. Hold a die to lock it and reroll the rest. Unroll the papyrus to save favorite rolls, check the journal or roll with advantage or disadvantage. For ability scores, roll four D6s and keep the best three. Choose your own dice and tray, and play offline. Requires Android 10 or later.",
+           de:"Tippe, wische oder schüttle dein Handy, um bis zu zehn Würfel vom W2 bis zum W20 zu werfen. Halte einen Würfel gedrückt, um ihn zu sperren und den Rest erneut zu werfen. Auf der Papyrusrolle kannst du Lieblingswürfe speichern, die Chronik ansehen oder mit Vorteil oder Nachteil würfeln. Für Attributswerte zählen die besten drei von vier W6. Wähle deine Würfel und dein Tablett und spiele offline. Ab Android 10." } },
   { id:"benchpad", cat:"tools", name:"BenchPad", version:"1.1", emoji:"🖱️", color:"#2ee6a6", page:"benchpad.html",
     short:{ en:"Your phone as a wireless USB trackpad and keyboard for PCs, consoles, Raspberry Pis, TV boxes, instruments and more. Android app + ESP32-S3 USB dongle.",
             de:"Dein Handy als kabelloses USB-Trackpad und Tastatur für PCs, Konsolen, Raspberry Pis, TV-Boxen, Messgeräte und mehr. Android-App + ESP32-S3-USB-Dongle." } },

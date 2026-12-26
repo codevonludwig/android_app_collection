@@ -168,11 +168,11 @@
     document.title = a.name + " – " + t.site;
     var sh = ""; for (var i = 1; i <= 5; i++) sh += shot(a, i);
     var themes = "";
-    if (a.id === "dicetray") {
+    if (a.id === "dicetray" || a.id === "dicetray2") {
       var de = lang === "de";
       themes = "<h3>" + (de ? "Eigene Designs erstellen" : "Create your own themes") + "</h3><p>" +
-        (de ? "Gib einer KI die englische Anleitung und beschreibe dein Wunschdesign. Importiere die erstellte JSON-Datei in DiceTray über das Palettensymbol."
-            : "Give the guide to an AI assistant and describe your theme. Tap the palette in DiceTray to import the JSON file it creates.") +
+        (de ? "Gib einer KI die englische Anleitung und beschreibe dein Wunschdesign. Importiere die erstellte JSON-Datei in " + esc(a.name) + " über das Palettensymbol."
+            : "Give the guide to an AI assistant and describe your theme. Tap the palette in " + esc(a.name) + " to import the JSON file it creates.") +
         '</p><div class="row"><a class="btn" href="downloads/THEME_GUIDE_FOR_AI.md" download>' + icon("dl") +
         (de ? "Anleitung herunterladen (Englisch, Markdown)" : "Download theme guide (Markdown)") + "</a></div>";
     }
